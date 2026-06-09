@@ -12,17 +12,21 @@ const Header = () => {
   const scrolled = useScroll(5);
   const selectedLayout = useSelectedLayoutSegment();
 
-  return (
-    <div
-      className={cn(
-        `sticky inset-x-0 top-0 z-30 w-full transition-all border-b border-gray-200`,
-        {
-          'border-b border-gray-200 bg-white/75 backdrop-blur-lg': scrolled,
-          'border-b border-gray-200 bg-white': selectedLayout,
-        },
-      )}
-    >
-      <div className="flex h-[47px] items-center justify-between px-4">
+return (
+  <div
+    className={cn(
+      /* 1. Fond par défaut et bordure sombre pour s'accorder au reste du site */
+      `sticky inset-x-0 top-0 z-30 w-full transition-all border-b border-zinc-800 text-white bg-[#161F2F]`,
+      {
+        /* 2. Quand on scroll, on garde le fond #161F2F mais avec une légère transparence et le flou */
+        'border-b border-zinc-800 bg-[#161F2F]/75 backdrop-blur-lg': scrolled,
+        /* 3. Dans les autres cas de layout, on force aussi ton bleu/gris foncé */
+        'border-b border-zinc-800 bg-[#161F2F]': selectedLayout,
+      },
+    )}
+  >
+      <div className="flex h-[47px] items-center justify-between px-4"
+      >
         <div className="flex items-center space-x-4">
           <Link
             href="/"

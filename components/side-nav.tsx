@@ -11,17 +11,19 @@ import { Icon } from '@iconify/react';
 
 const SideNav = () => {
   return (
-    <div className="md:w-60 bg-white h-screen flex-1 fixed border-r border-zinc-200 hidden md:flex">
+    /* Nettoyage : On vire flex-1 qui perturbait le comportement du mode fixed */
+    <div className="top-0 left-0 h-screen w-60 border-r border-zinc-700/30 hidden md:flex z-50 text-gray font-mono"
+    style={{ backgroundColor: '#161F2F', color: '#A8AAB5' }}>
       <div className="flex flex-col space-y-6 w-full">
         <Link
           href="/"
-          className="flex flex-row space-x-3 items-center justify-center md:justify-start md:px-6 border-b border-zinc-200 h-12 w-full"
+          className="flex flex-row space-x-3 items-center justify-center md:justify-start md:px-6 border-b border-zinc-200/50 h-12 w-full"
         >
           <span className="h-7 w-7 bg-zinc-300 rounded-lg" />
-          <span className="font-bold text-base hidden md:flex ">Jeune Investisseur</span>
+          <span className="font-bold text-base hidden md:flex">Jeune Investisseur</span>
         </Link>
 
-        <div className="flex flex-col space-y-2  md:px-6 ">
+        <div className="flex flex-col space-y-2 md:px-6">
           {SIDENAV_ITEMS.map((item, idx) => {
             return <MenuItem key={idx} item={item} />;
           })}
@@ -46,8 +48,8 @@ const MenuItem = ({ item }: { item: SideNavItem }) => {
         <>
           <button
             onClick={toggleSubMenu}
-            className={`flex flex-row items-center p-2 rounded-lg hover-bg-zinc-100 w-full justify-between hover:bg-zinc-100 ${
-              pathname.includes(item.path) ? 'bg-zinc-100' : ''
+            className={`flex flex-row items-center p-2 rounded-lg hover-bg-zinc-100 w-full justify-between ${
+              pathname.includes(item.path) ? '' : ''
             }`}
           >
             <div className="flex flex-row space-x-4 items-center">

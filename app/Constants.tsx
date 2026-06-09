@@ -10,11 +10,11 @@ export const SIDENAV_ITEMS: SideNavItem[] = [
   },
   {
     title: 'Dashboard',
-    path: '/projects',
+    path: '/',
     icon: <Icon icon="lucide:folder" width="24" height="24" />,
     submenu: true,
     subMenuItems: [
-      { title: 'Dividendes', path: '/projects' },
+      { title: 'Dividendes', path: '/dividendes' },
       { title: 'Répartition', path: '/projects/web-design' },
       { title: 'Graphic Design', path: '/projects/graphic-design' },
     ],

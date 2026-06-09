@@ -58,7 +58,7 @@ useEffect(() => {
 
   // --- L'APPEL À SUPABASE QUI MANQUAIT ---
   const { data, error } = await supabase
-    .from('Action') // Vérifie bien que ta table s'appelle 'actions'
+    .from('Action') 
     .insert([
       { 
         symbole: symboleCache, 
@@ -74,14 +74,6 @@ useEffect(() => {
   } else {
     console.log("Succès ! Donnée enregistrée.");
   
-if (onSuccess) {
-      onSuccess(); 
-    }
-
-    if (onClose) {
-      onClose(); // Ferme la pop-up d'ajout
-    }
-
     
     // Reset du formulaire seulement si ça a marché
     setRecherche("");

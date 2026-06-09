@@ -34,7 +34,7 @@ export default function Perf({ shares }: PerfProps) {
   const estPositif = plusValueTotale >= 0;
 
   return (
-    <div className="bg-[#29184f] p-6 rounded-2xl border border-gray-800 w-full max-w-md text-white shadow-xl">
+    <div className="bg-[#161F2F] p-6 rounded-2xl border border-gray-800 w-full max-w-md text-white shadow-xl">
       {/* En-tête de la Box */}
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-bold tracking-wide">Performance</h2>

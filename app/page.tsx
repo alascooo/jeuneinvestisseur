@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import Stocks from "@/app/stock"; // Ton fichier stock.tsx
+import Stocks from "@/app/stock"; 
 
 export default function Home() {
   const [showForm, setShowForm] = useState(false);
 
   return (
-    <main className="p-6 max-w-4xl mx-auto">
+    /* Remplacement : w-full pour occuper tout l'espace à droite de la nav */
+    <main className="p-6 w-full">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-2xl font-bold text-white">Tableau de bord</h1>
         <div className="flex items-center gap-4"> 
-          {/* Ce bouton inverse la valeur de showForm */}
           <button
             onClick={() => setShowForm(!showForm)}
             className="py-2 px-6 bg-white text-black rounded-full font-bold text-sm"
@@ -24,9 +24,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* MAGIE : On passe l'état showForm et sa fonction pour la fermer (setShowForm) 
-        directement au composant Stocks sous forme de "Props".
-      */}
       <Stocks showAddForm={showForm} setOnAddFormClose={() => setShowForm(false)} />
     </main>
   );
